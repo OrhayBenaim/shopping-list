@@ -15,7 +15,10 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.ottersproduction.shoppinglist"
+      "bundleIdentifier": "com.ottersproduction.shoppinglist",
+      "infoPlist": {
+        "UIBackgroundModes": ["location"]
+      }
     },
     "android": {
       "versionCode": 24,
@@ -57,7 +60,24 @@
         }
       ],
       "expo-localization",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Shopping List to use your location to notify you when near stores for your shopping categories.",
+          "locationAlwaysPermission": "Allow Shopping List to use your location in the background to notify you when near stores.",
+          "locationWhenInUsePermission": "Allow Shopping List to use your location to set store locations for categories.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#0076CE"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

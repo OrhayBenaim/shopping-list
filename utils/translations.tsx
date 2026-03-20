@@ -39,6 +39,20 @@ const _translations = {
     IntroTitle: "You don’t have items in your list",
     IntroSubtitle:
       "When you add items to your list, you’ll see them here!, Happy organizing!",
+
+    // Location notifications
+    categoryLocations: "Category Locations",
+    categoryLocationsDescription:
+      "Set a store location for each category to get notified when you’re nearby with missing items.",
+    locationFor: "Location for",
+    searchAddress: "Search address",
+    useCurrentLocation: "Use current location",
+    notifyRadius: "Notification radius",
+    enableNotifications: "Enable notifications",
+    removeLocation: "Remove location",
+    nearbyReminder: "Shopping reminder",
+    missingItemsNearby: "You have missing items",
+    more: "more",
   },
   he: {
     search: "חיפוש",
@@ -75,6 +89,20 @@ const _translations = {
     ShareFeatureDescription: "אפשרות לשתף רשימות עם חברים ומשפחה",
     IntroTitle: "אין פריטים ברשימה",
     IntroSubtitle: "כאשר תוסיפו פריטים לרשימה, תראו אותם כאן! תהנו מארגון קל!",
+
+    // Location notifications
+    categoryLocations: "מיקומי קטגוריות",
+    categoryLocationsDescription:
+      "הגדירו מיקום חנות לכל קטגוריה כדי לקבל התראה כשאתם בקרבת מקום עם פריטים חסרים.",
+    locationFor: "מיקום עבור",
+    searchAddress: "חיפוש כתובת",
+    useCurrentLocation: "השתמש במיקום הנוכחי",
+    notifyRadius: "רדיוס התראה",
+    enableNotifications: "הפעל התראות",
+    removeLocation: "הסר מיקום",
+    nearbyReminder: "תזכורת קניות",
+    missingItemsNearby: "יש לך פריטים חסרים",
+    more: "נוספים",
   },
 };
 

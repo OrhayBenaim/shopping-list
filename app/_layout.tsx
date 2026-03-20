@@ -23,6 +23,8 @@ import { PostHogProvider } from "posthog-react-native";
 import { usePostHog } from "posthog-react-native";
 import { settings } from "@/utils/store";
 import * as SecureStore from "expo-secure-store";
+import { setupNotificationChannel } from "@/utils/notifications";
+import { hasLocationPermissions, startGeofencing } from "@/utils/geofencing";
 
 I18nManager.allowRTL(false);
 I18nManager.forceRTL(false);
@@ -117,6 +119,16 @@ const RootLayoutNav = observer(() => {
       intro: showIntro,
     });
   }, [postHogId]);
+
+  useEffect(() => {
+    (async () => {
+      await setupNotificationChannel();
+      const hasPerms = await hasLocationPermissions();
+      if (hasPerms) {
+        await startGeofencing();
+      }
+    })();
+  }, []);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
