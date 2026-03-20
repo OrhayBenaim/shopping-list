@@ -121,6 +121,18 @@ export function Nav() {
             </Text>
           </TouchableOpacity>
         </Link>
+        <Link href="/Auth" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Ionicons
+              size={20}
+              color={colors.foreground}
+              name={pathname === "/Auth" ? "person" : "person-outline"}
+            />
+            <Text variant="sm" style={styles.linkText}>
+              Account
+            </Text>
+          </TouchableOpacity>
+        </Link>
         <Link href="/Settings" asChild>
           <TouchableOpacity style={styles.link}>
             <Ionicons

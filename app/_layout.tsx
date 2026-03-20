@@ -23,6 +23,8 @@ import { PostHogProvider } from "posthog-react-native";
 import { usePostHog } from "posthog-react-native";
 import { settings } from "@/utils/store";
 import * as SecureStore from "expo-secure-store";
+import { initAuth, authState } from "@/utils/authStore";
+import { startSync, stopSync } from "@/utils/syncEngine";
 
 I18nManager.allowRTL(false);
 I18nManager.forceRTL(false);
@@ -91,9 +93,9 @@ export default function RootLayout() {
 
   return (
     <PostHogProvider
-      apiKey="phc_WahyjqYe66W8ex4rnDKU6t9gsF42Q4TSTHGYhjCCnql"
+      apiKey={process.env.EXPO_PUBLIC_POSTHOG_KEY!}
       options={{
-        host: "https://eu.i.posthog.com",
+        host: process.env.EXPO_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com",
       }}
     >
       <AutocompleteDropdownContextProvider>
@@ -109,6 +111,19 @@ const RootLayoutNav = observer(() => {
   const posthog = usePostHog();
 
   const { language, sync, endpoint, showIntro, postHogId } = settings.get();
+  const user = authState.user.get();
+  const initialized = authState.initialized.get();
+
+  useEffect(() => {
+    initAuth();
+  }, []);
+
+  useEffect(() => {
+    if (initialized && user) {
+      startSync();
+      return () => stopSync();
+    }
+  }, [initialized, user?.id]);
 
   useEffect(() => {
     posthog.identify(postHogId, {

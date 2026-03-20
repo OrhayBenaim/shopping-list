@@ -4,12 +4,14 @@ import { colors, spacing } from "@/utils/theme";
 import { Stack, useRouter } from "expo-router";
 import { useEffect } from "react";
 import { SetIntro, settings, state } from "@/utils/store";
+import { initAuth } from "@/utils/authStore";
 
 export default function AppLayout() {
   const router = useRouter();
   const showIntro = settings.get().showIntro;
   const list = state.get();
   useEffect(() => {
+    initAuth();
     if (showIntro && list && list.length === 0) {
       router.replace("/Intro");
     }
@@ -66,6 +68,14 @@ export default function AppLayout() {
         />
         <Stack.Screen
           name="Intro"
+          options={{
+            contentStyle: {
+              backgroundColor: colors.foreground,
+            },
+          }}
+        />
+        <Stack.Screen
+          name="Auth"
           options={{
             contentStyle: {
               backgroundColor: colors.foreground,
