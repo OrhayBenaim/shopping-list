@@ -26,11 +26,13 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useScreen } from "@/hooks/useScreen";
 import { usePostHog } from "posthog-react-native";
 import { useEffect } from "react";
+import { useRouter } from "expo-router";
 
 const Settings = observer(() => {
   const _settings = settings.get();
   const screen = useScreen();
   const posthog = usePostHog();
+  const router = useRouter();
 
   useEffect(() => {
     posthog.capture("Settings page loaded", { screen });
@@ -104,6 +106,24 @@ const Settings = observer(() => {
             ]}
           />
         </View>
+
+        <TouchableOpacity
+          style={[
+            styles.locationLink,
+            { flexDirection: _settings.isRTL ? "row-reverse" : "row" },
+          ]}
+          onPress={() => router.push("/CategoryLocations")}
+        >
+          <Ionicons name="location-outline" size={20} color={colors.primary} />
+          <Text style={styles.locationLinkText}>
+            {translations.categoryLocations}
+          </Text>
+          <Ionicons
+            name={_settings.isRTL ? "chevron-back" : "chevron-forward"}
+            size={18}
+            color={colors.secondary}
+          />
+        </TouchableOpacity>
 
         <View style={styles.syncContainer}>
           <View
@@ -239,6 +259,20 @@ const styles = StyleSheet.create({
     fontSize: typography.l,
     fontWeight: "bold",
     color: colors.foreground,
+  },
+  locationLink: {
+    backgroundColor: "#F8F9FA",
+    borderRadius: 12,
+    padding: spacing.m,
+    alignItems: "center",
+    gap: spacing.s,
+    marginBottom: spacing.m,
+  },
+  locationLinkText: {
+    flex: 1,
+    fontSize: typography.m,
+    color: colors.text,
+    fontWeight: "600",
   },
   version: {
     alignSelf: "flex-end",

@@ -72,6 +72,14 @@ export default function AppLayout() {
             },
           }}
         />
+        <Stack.Screen
+          name="CategoryLocations"
+          options={{
+            contentStyle: {
+              backgroundColor: colors.foreground,
+            },
+          }}
+        />
       </Stack>
 
       <Nav />
