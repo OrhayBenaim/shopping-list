@@ -91,9 +91,9 @@ export default function RootLayout() {
 
   return (
     <PostHogProvider
-      apiKey="phc_WahyjqYe66W8ex4rnDKU6t9gsF42Q4TSTHGYhjCCnql"
+      apiKey={process.env.EXPO_PUBLIC_POSTHOG_KEY!}
       options={{
-        host: "https://eu.i.posthog.com",
+        host: process.env.EXPO_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com",
       }}
     >
       <AutocompleteDropdownContextProvider>
